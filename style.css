@@ -1,0 +1,144 @@
+body {
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  font-family: "Comic Sans MS", Arial, sans-serif;
+  text-align: center;
+}
+
+.title {
+  color: #d81b60;
+  font-size: 28px;
+  margin-top: 20px;
+}
+
+/* START PAGE */
+#startPage {
+  margin-top: 120px;
+}
+
+.start-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+select {
+  padding: 8px 15px;
+  border-radius: 10px;
+}
+
+/* BOARDS */
+.boards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#boardCorrect, #boardWrong {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  background: #ff69b4;
+  border-radius: 15px;
+}
+
+.cell {
+  width: 70px;
+  height: 70px;
+  background: #ffe4ec;
+  border-radius: 10px;
+  font-size: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cell.dark {
+  background: #ff85b3;
+}
+
+/* POPUP */
+.cloud {
+  background: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  display: inline-block;
+  margin-top: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* BUTTONS */
+.buttons {
+  margin-top: 15px;
+}
+
+button {
+  background: #ff1493;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* CELEBRATION */
+#celebrate {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+  font-size: 28px;
+  animation: fall 2s linear forwards;
+}
+
+@keyframes fall {
+  from { transform: translateY(-50px); opacity: 1; }
+  to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* WIN PAGE */
+.win-box {
+  background: white;
+  padding: 40px;
+  margin: 30px auto;
+  width: 80%;
+  border-radius: 25px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.trophy {
+  font-size: 80px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* THEORY */
+.end-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 900px;
+  margin: 20px auto;
+  text-align: left;
+}
+
+.end-box pre {
+  background: #fce4ec;
+  padding: 15px;
+  border-radius: 10px;
+}

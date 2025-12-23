@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>N-Queens Visualization</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- START PAGE -->
+<div id="startPage">
+  <h2 class="title">👑 N-Queens Visualization 👑</h2>
+  <div class="start-box">
+    <label>Select Matrix Size (N)</label><br><br>
+    <select id="matrixSize">
+      <option value="4">4 × 4</option>
+      <option value="5">5 × 5</option>
+      <option value="6">6 × 6</option>
+      <option value="7">7 × 7</option>
+      <option value="8">8 × 8</option>
+    </select><br><br>
+    <button onclick="begin()">Start Visualization</button>
+  </div>
+</div>
+
+<!-- VISUALIZATION PAGE -->
+<div id="mainPage" style="display:none;">
+  <h2 class="title">👑 N-Queens Visualization 👑</h2>
+
+  <div class="boards">
+    <div class="board-container">
+      <h3>✅ Correct Board</h3>
+      <div id="boardCorrect"></div>
+    </div>
+
+    <div class="board-container">
+      <h3>❌ Wrong Board</h3>
+      <div id="boardWrong"></div>
+    </div>
+  </div>
+
+  <div id="popup" class="cloud">Click Start</div>
+
+  <div class="buttons">
+    <button onclick="start()">Start</button>
+    <button onclick="nextStep()">Next</button>
+  </div>
+</div>
+
+<!-- WIN + THEORY PAGE -->
+<div id="endPage" style="display:none;">
+
+  <!-- 🏆 WIN -->
+  <div class="win-box">
+    <div class="trophy">🏆</div>
+    <h2>Congratulations!</h2>
+    <p>All queens are placed safely.</p>
+  </div>
+
+  <!-- 📘 THEORY -->
+  <div class="end-box">
+
+    <h3>Algorithm</h3>
+    <p>
+      Place queens row by row. For each row, try all columns.
+      If the position is safe, place the queen and move to the next row.
+      If no position is safe, go back and try another column.
+    </p>
+
+    <h3>Approach</h3>
+    <p>
+      The problem is solved using <b>Backtracking</b>.
+      We try a solution and go back if it fails.
+    </p>
+
+    <h3>Time Complexity</h3>
+    <p><b>O(N!)</b></p>
+
+    <h3>Space Complexity</h3>
+    <p><b>O(N)</b></p>
+
+    <h3>Simple Explanation</h3>
+    <p>
+      Queens are placed one row at a time.
+      If two queens attack each other, we remove the last queen
+      and try a different place.
+    </p>
+
+    <h3>Pseudocode</h3>
+    <pre>
+solve(row):
+  if row == N:
+    solution found
+    return
+
+  for each column:
+    if safe:
+      place queen
+      solve(next row)
+      remove queen
+    </pre>
+
+    <button onclick="location.reload()">Restart </button>
+  </div>
+</div>
+
+<div id="celebrate"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
